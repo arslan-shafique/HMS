@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <span>🏥</span> HMS
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-view="patients" class="active">Patients</a></li>
+                <li><a href="#" data-view="doctors">Doctors</a></li>
+                <li><a href="#" data-view="appointments">Appointments</a></li>
+                <li><a href="#" data-view="visits">Visits History</a></li>
+                <li><a href="#" data-view="billing">Billing</a></li>
+            </ul>
+            <div class="user-info">
+                <p id="user-name" style="font-weight: 600; margin-bottom: 0.5rem;"></p>
+                <button id="logoutBtn" class="btn-sm btn-danger" style="width: 100%;">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <h2 id="page-title">Patients</h2>
+                <div style="display:flex; align-items:center;">
+                    <input type="text" id="searchInput" placeholder="Search..."
+                        style="padding: 0.5rem; border: 1px solid #e5e7eb; border-radius: 6px; margin-right: 1rem;">
+                    <button id="addBtn" class="btn-primary" style="width: auto;">+ Add New</button>
+                </div>
+            </header>
+
+            <div id="content-area">
+                <!-- Dynamic Content Here -->
+                <div class="card table-container">
+                    <table id="data-table">
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Forms -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modal-title" style="margin-bottom: 1rem;">Add New</h3>
+            <form id="modal-form">
+                <!-- Dynamic Fields -->
+                <div id="modal-fields"></div>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button type="button" id="cancelBtn" class="btn-sm"
+                        style="background: #e5e7eb; color: #374151;">Cancel</button>
+                    <button type="submit" class="btn-primary" style="width: auto; flex: 1;">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js?v=8"></script>
+</body>
+
+</html>
